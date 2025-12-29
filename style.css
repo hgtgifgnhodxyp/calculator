@@ -1,0 +1,184 @@
+:root {
+    --bg-color: #f7f8fd;
+    --calc-bg: #ffffff;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --btn-bg: #f1f5f9;
+    --btn-hover: #e2e8f0;
+    --btn-active: #cbd5e1;
+    --operator-color: #3b82f6;
+    --operator-hover: #2563eb;
+    --equal-bg: #3b82f6;
+    --equal-hover: #2563eb;
+    --equal-text: #ffffff;
+    --shadow-soft: 0 10px 40px -10px rgba(0,0,0,0.1);
+    --font-main: 'Inter', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: var(--text-primary);
+}
+
+.calculator-container {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.calculator {
+    width: 100%;
+    max-width: 360px;
+    background: var(--calc-bg);
+    border-radius: 28px;
+    box-shadow: var(--shadow-soft);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.display {
+    width: 100%;
+    margin-bottom: 10px;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 100px;
+    padding: 0 10px;
+    word-break: break-all;
+}
+
+.previous-operand {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    min-height: 1.5rem;
+    margin-bottom: 4px;
+    font-weight: 400;
+}
+
+.current-operand {
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: var(--text-primary);
+    line-height: 1.1;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.btn {
+    aspect-ratio: 1;
+    border: none;
+    background: var(--btn-bg);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    font-size: 1.5rem;
+    font-weight: 500;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+}
+
+.btn:hover {
+    background: var(--btn-hover);
+    transform: translateY(-1px);
+}
+
+.btn:active {
+    background: var(--btn-active);
+    transform: translateY(1px) scale(0.98);
+}
+
+.btn-function {
+    color: var(--text-secondary);
+    font-weight: 400;
+    font-size: 1.2rem;
+}
+
+.btn-operator {
+    color: var(--operator-color);
+    font-size: 1.7rem;
+    background: rgba(59, 130, 246, 0.1); 
+}
+
+.btn-operator:hover {
+    background: rgba(59, 130, 246, 0.2);
+}
+
+.btn-equal {
+    grid-column: span 2;
+    aspect-ratio: auto;
+    border-radius: 16px; /* Pill shape for equal button */
+    background: var(--equal-bg);
+    color: var(--equal-text);
+}
+
+.btn-equal:hover {
+    background: var(--equal-hover);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.btn-zero {
+    grid-column: span 1; /* Keeping it round or span? Standard is usually round or wide. Let's keep grid uniform actually, maybe span 1 looks cleaner in this design, wait standard is 0 spans 2. */
+    /* Let's reset zero to span 2 for standard feeling, but the grid above has point next to it.
+       Row 1: AC, DEL, %, /
+       Row 2: 7, 8, 9, *
+       Row 3: 4, 5, 6, -
+       Row 4: 1, 2, 3, +
+       Row 5: 0, ., = (span 2)
+    */
+}
+
+/* Adjust grid for the last row with the = spanning 2 columns */
+.btn-equal {
+    grid-column: span 2;
+    aspect-ratio: auto;
+    border-radius: 100px;
+}
+
+
+/* Media Queries for better Responsiveness */
+@media (max-width: 480px) {
+    .calculator {
+        max-width: 100%;
+        height: 100vh; /* Full screen on mobile */
+        border-radius: 0; /* Remove corners on full screen */
+        justify-content: flex-end; /* Push content to bottom like native apps */
+        padding-bottom: 40px;
+        box-shadow: none;
+    }
+
+    .display {
+        flex: 1; /* Take up available space */
+    }
+
+    .buttons {
+        gap: 16px;
+    }
+    
+    .btn {
+        font-size: 1.7rem;
+    }
+}
